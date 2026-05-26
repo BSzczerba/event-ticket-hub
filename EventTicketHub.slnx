@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EventTicketHub.Api/EventTicketHub.Api.csproj" />
+    <Project Path="src/EventTicketHub.Application/EventTicketHub.Application.csproj" />
+    <Project Path="src/EventTicketHub.Domain/EventTicketHub.Domain.csproj" />
+    <Project Path="src/EventTicketHub.Infrastructure/EventTicketHub.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EventTicketHub.Api.IntegrationTests/EventTicketHub.Api.IntegrationTests.csproj" />
+    <Project Path="tests/EventTicketHub.Application.Tests/EventTicketHub.Application.Tests.csproj" />
+    <Project Path="tests/EventTicketHub.Domain.Tests/EventTicketHub.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
