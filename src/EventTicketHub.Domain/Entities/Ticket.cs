@@ -8,16 +8,15 @@ public sealed class Ticket : BaseEntity
     public Guid EventSeatId { get; private set; }
     public Guid UserId { get; private set; }
     public string QrCode { get; private set; }
-    public DateTime IssuedAt { get; private set; }
+    public DateTime IssuedAt => CreatedAt;
 
-    private Ticket(Guid id, Guid reservationId, Guid eventSeatId, Guid userId, string qrCode, DateTime issuedAt)
-        : base(id, issuedAt)
+    private Ticket(Guid id, Guid reservationId, Guid eventSeatId, Guid userId, string qrCode, DateTime createdAt)
+        : base(id, createdAt)
     {
         ReservationId = reservationId;
         EventSeatId = eventSeatId;
         UserId = userId;
         QrCode = qrCode;
-        IssuedAt = issuedAt;
     }
 
     public static Ticket Create(Guid reservationId, Guid eventSeatId, Guid userId, string qrCode, DateTime issuedAt)
