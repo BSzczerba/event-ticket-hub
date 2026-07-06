@@ -1,6 +1,8 @@
 using EventTicketHub.Api.Middleware;
 using EventTicketHub.Application;
 using EventTicketHub.Infrastructure;
+using EventTicketHub.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -34,6 +36,13 @@ try
                   .AllowAnyMethod()));
 
     var app = builder.Build();
+
+    if (app.Environment.IsDevelopment())
+    {
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<EventTicketHubDbContext>();
+        await db.Database.MigrateAsync();
+    }
 
     app.UseMiddleware<GlobalExceptionMiddleware>();
     app.UseSerilogRequestLogging();
