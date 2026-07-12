@@ -9,7 +9,9 @@
 # Claude Code
 CLAUDE.md
 .claude/
+.superpowers/
 IMPLEMENTATION_PLAN.md
+docs/
 
 # User-specific files
 *.rsuser

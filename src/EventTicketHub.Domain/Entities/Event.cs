@@ -65,6 +65,8 @@ public sealed class Event : BaseEntity
             throw new DomainException("Event title is required.");
         if (string.IsNullOrWhiteSpace(description))
             throw new DomainException("Event description is required.");
+        if (startsAt <= updatedAt)
+            throw new DomainException("Event must start in the future.");
         if (startsAt >= endsAt)
             throw new DomainException("Event must end after it starts.");
 
